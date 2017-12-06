@@ -24,15 +24,15 @@ Yotta ถูกสร้างด้วยภาษา Python โดยรุ่
 > $ sudo nano  main.cpp (ใช้ชื่ออื่นก็ได้)
 
 พิมพ์ชุดคำสั่งตามนี้
-
-`#include "MicroBit.h" ` <br />
-`MicroBit uBit;`<br />
-` int main(){`<br />
-`    uBit.init();    `<br />
-`    uBit.display.scroll("Hello");`<br />
-`    release_fiber();`<br />
-` }`<br />
-
+```c++
+#include "MicroBit.h" 
+MicroBit uBit;
+ int main(){
+    uBit.init(); 
+    uBit.display.scroll("Hello");
+    release_fiber();
+ }
+```
 บันทึกแล้ว 
 
 >$ cd ..<br />
