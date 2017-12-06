@@ -10,41 +10,41 @@ Yotta ถูกสร้างด้วยภาษา Python โดยรุ่
 
 3.  ดาวน์โหลด dependencies ของ micro:bit 
 
-> > $ yt target bbc-microbit-classic-gcc
+>  $ yt target bbc-microbit-classic-gcc
 
 คำสั่งนี้จะทำให้ yotta สร้างโฟลเดอร์ชื่อ  yotta_targets และ ไฟล์ .yotta.json ซึ่งเป็น hidden file (อาจมองไม่เห็น)
 
-> > $ yt install lancaster-university/microbit
+>  $ yt install lancaster-university/microbit
 
 คำสั่งนี้  yotta จะสร้างโฟลเดอร์ชื่อ yotta_modules ขึ้นมา ภายในจะมี libraries ต่าง ๆ ที่เราต้องใช้เพื่อสร้างโปรแกรม
 
 4. ทดลองสร้างโปรแกรมแรกด้วย Hello World 
 
-> $ cd source
-> $ sudo nano  main.cpp (ใช้ชื่ออื่นก็ได้) 
+> $ cd source<br />
+> $ sudo nano  main.cpp (ใช้ชื่ออื่นก็ได้)
 
 พิมพ์ชุดคำสั่งตามนี้
 
-> #include "MicroBit.h"
-> MicroBit uBit;
-> int main(){
->    uBit.init();
->    uBit.display.scroll("Hello");
->    release_fiber();
-> }
+`#include "MicroBit.h" ` <br />
+`MicroBit uBit;`<br />
+` int main(){`<br />
+`    uBit.init();    `<br />
+`    uBit.display.scroll("Hello");`<br />
+`    release_fiber();`<br />
+` }`<br />
 
 บันทึกแล้ว 
 
-> $ cd ..
-> $ yt clean
-> $ yt build
+>$ cd ..<br />
+>$ yt clean<br />
+>$ yt build<br />
 
 แล้วก็รอจนเสร็จ Hex file ที่จะนำไปใช้จะอยู่ใน ./build/bbc-microbit-classic-gcc/source/ โดยชื่อจะตรงกับที่เรากำหนดไว้ในขั้นตอนที่สอง (คำสั่ง yt init) ตามด้วย -combined.hex เช่น yt-hello-combined.hex  สำเนา hex file นี้ไปวางบน micro:bit 
 
 **หมายเหตุ** ในกรณีที่พบข้อผิดพลาดในการ build ด้วยข้อความ
- > cstddef: No such file or directory
+`cstddef: No such file or directory`
 
 อ้างอิงตาม https://github.com/bbcmicrobit/micr... แก้ปัญหาโดยใช้คำสั่ง
 
-> sudo ln -s /usr/lib/arm-none-eabi/include/c++/4.9 /usr/lib/arm-none-eabi/include/c++/4.9.3
+`sudo ln -s /usr/lib/arm-none-eabi/include/c++/4.9 /usr/lib/arm-none-eabi/include/c++/4.9.3`
 
